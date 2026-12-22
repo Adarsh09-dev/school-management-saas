@@ -19,5 +19,21 @@ app.use(express.json())
 app.use(cookieParser())
 app.use(morgan())
 app.use(helmet({
-    crossOriginResourcePolicy : false
+    crossOriginResourcePolicy: false
 }))
+
+const PORT = 5000 || process.env.PORT
+
+app.get("/", (req, res) => {
+    //server to client side
+
+    res.json({
+        message: "server is running"
+    })
+
+})
+
+
+app.listen(PORT, () => {
+    console.log("Server is Running School MANAGEMENT..........", PORT)
+})
