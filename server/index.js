@@ -1,10 +1,11 @@
-import express from 'express'
-import cors from 'cors'
-import dotenv from 'dotenv'
-dotenv.config()
-import cookieParser from 'cookie-parser'
-import morgan from 'morgan'
-import helmet from 'helmet'
+import express from 'express';
+import cors from 'cors';
+import dotenv from 'dotenv';
+dotenv.config();
+import cookieParser from 'cookie-parser';
+import morgan from 'morgan';
+import helmet from 'helmet';
+import connectDB from './src/config/connectDB.js';
 
 
 
@@ -28,11 +29,13 @@ app.get("/", (req, res) => {
     //server to client side
 
     res.json({
-        message: "server is running"
+        message: "server is running : " + PORT
     })
 
 })
 
+
+connectDB()
 
 app.listen(PORT, () => {
     console.log("Server is Running School MANAGEMENT..........", PORT)
